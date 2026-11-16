@@ -122,6 +122,7 @@ readonly seo = {
         id: 'starter',
         name: 'Starter',
         price: 29,
+        currency: 'USD',
         pricePeriod: 'month',
         description: 'Perfect for small teams getting started',
         features: ['Employee Directory', 'Leave Management', 'Basic Reporting', 'Standard Support'],
@@ -131,6 +132,7 @@ readonly seo = {
         id: 'business',
         name: 'Business',
         price: 79,
+        currency: 'USD',
         pricePeriod: 'month',
         description: 'For growing teams that need advanced features',
         features: ['All Starter features', 'Performance Management', 'Advanced Reporting', 'Priority Support'],
@@ -183,6 +185,7 @@ readonly seo = {
       price: price,
       monthlyPrice: apiPlan.monthlyPrice,
       annualPrice: apiPlan.annualPrice,
+      currency: apiPlan.currency,
       pricePeriod: 'month', // Default, will be determined dynamically
       description: this.getDescription(apiPlan),
       features: features,
@@ -295,8 +298,23 @@ formatDescription(description: string): string {
 
   getPriceLabel(plan: PricingPlan): string {
     if (plan.isCustom) return 'Custom';
-    const price = this.getDisplayPrice(plan);
-    return `$${price}`;
+    return this.formatPrice(this.getDisplayPrice(plan), plan.currency);
+  }
+
+  private formatPrice(price: number, currency?: string): string {
+    const code = (currency || 'USD').trim().toUpperCase();
+    try {
+      return new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: code,
+        currencyDisplay: 'narrowSymbol',
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 3
+      }).format(price);
+    } catch {
+      // Unknown/invalid ISO code: show the code as-is before the amount
+      return `${code} ${price}`;
+    }
   }
 
   getCarouselIndicators(): number[] {

@@ -4,6 +4,7 @@ export interface PricingPlan {
   price: number;
   monthlyPrice?: number;
   annualPrice?: number;
+  currency?: string;
   pricePeriod: 'month' | 'year';
   description: string;
   features: string[];
