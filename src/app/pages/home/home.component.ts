@@ -2,13 +2,12 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { Title, Meta } from '@angular/platform-browser';
-import { CardComponent } from '../../shared/components/card/card.component';
 import { Feature } from '../../models/feature.model';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, RouterModule, CardComponent],
+  imports: [CommonModule, RouterModule],
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss']
 })
@@ -18,8 +17,8 @@ export class HomeComponent implements OnInit, OnDestroy {
   private readonly defaultKeywords = 'Human Resource Management System, HRIS software, People management software, attendance management system';
 
   readonly seo = {
-    title: 'BriskPeople HRMS | Human Resource Management System',
-    description: 'BriskPeople HRMS is a Human Resource Management System for employee records, attendance, payroll, onboarding, and performance management in one platform.',
+    title: 'People operations for growing businesses in Oman | BriskPeople',
+    description: 'BriskPeople brings employee records, attendance and payroll into one place for businesses growing in Oman — clear workflows for people, payroll and projects.',
     focusKeyword: 'Human Resource Management System (HRMS)',
     altTags: ['Human Resource Management System', 'HR MANAGEMENT', 'Time Tracker software', 'Payroll Management', 'employee performance tracking system'] as const
   };
@@ -43,6 +42,18 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.titleService.setTitle(this.defaultTitle);
     this.meta.updateTag({ name: 'description', content: this.defaultDescription });
     this.meta.updateTag({ name: 'keywords', content: this.defaultKeywords });
+  }
+
+  // ── Interactive payroll stepper (hero workflow) ───────────
+  stage = 0;
+  steps = [
+    { owner: 'Branch supervisor', status: 'Awaiting confirmation', action: 'Confirm sample hours' },
+    { owner: 'Finance team', status: '6 hours confirmed', action: 'Review sample adjustment' },
+    { owner: 'Finance team', status: '6 hours ready for payroll', action: 'Replay example' }
+  ];
+
+  advance(): void {
+    this.stage = (this.stage + 1) % this.steps.length;
   }
 
   // ── All 8 features — used in the modules grid ──────────────

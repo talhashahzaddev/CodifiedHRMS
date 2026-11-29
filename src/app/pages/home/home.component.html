@@ -1,254 +1,109 @@
-<div class="home-page">
-  <!-- Hero Section — UNCHANGED -->
-  <section class="hero-section">
-    <div class="container">
-      <div class="hero-content">
-        <div class="hero-text">
-          <h1 class="hero-title">HRMS Software to Manage Payroll and Attendance in One Place</h1>
-          <p class="hero-description">
-            BriskPeople is a Human Resource Management System designed to manage employee records, payroll, attendance,
-            and performance in one place. Our HRMS helps HR teams and managers stay organized, reduce manual work, and
-            handle daily people management with clarity.
-          </p>
-          <div class="hero-actions">
-            <a routerLink="/sign-up" class="btn btn-primary btn-lg">Get Started for Free</a>
-          </div>
-        </div>
-        <div class="hero-image">
-          <div class="hero-image-placeholder">
-            <img src="/main.png" [alt]="seo.altTags[0]" loading="lazy" />
-          </div>
-        </div>
-      </div>
+<!-- ══════════════════════════════════════════════════════════
+     HOME — BriskPeople Oman (editorial)
+     ══════════════════════════════════════════════════════════ -->
+
+<!-- ── Hero ─────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="herotext">
+    <div class="eyebrow"><span class="flag-chip"></span>People operations / Oman</div>
+    <h1>Grow your team.<br><em>Keep your clarity.</em></h1>
+    <p>
+      Bring employee records, attendance and payroll into one place. Know what
+      needs your attention as your business grows in Oman.
+    </p>
+    <div class="actions">
+      <a class="btn-ink" routerLink="/book-demo">Request a demo</a>
+      <a class="outline" routerLink="/pricing">Explore plans</a>
     </div>
-  </section>
+  </div>
+  <figure class="art">
+    <img src="oman.webp"
+         alt="An illustrated mountain landscape inspired by Al Jabal Al Akhdar, Oman"
+         loading="eager" />
+    <figcaption><span>Al Jabal Al Akhdar</span><span>Oman</span></figcaption>
+  </figure>
+</section>
 
-  <!-- ══════════════════════════════════════════════════════════
-       MODULES SECTION — redesigned like FlowHCM reference
-       4-col grid, solid blue cards, icon + title + description
-       ══════════════════════════════════════════════════════════ -->
-  <section class="modules-section section">
-    <div class="container">
-
-      <div class="section-header text-center">
-        <span class="section-eyebrow">Complete HRMS Solution</span>
-        <h2 class="modules-title">Everything You Need with Complete HRMS Solutions</h2>
-        <p class="section-description">
-          Human Resource Management System software built to simplify how businesses manage their people. Our platform
-          brings clarity, structure, and consistency to everyday HR operations, helping teams work smarter, reduce
-          administrative effort, and create a better experience for both HR managers and employees.
-        </p>
-      </div>
-      <div class="modules-grid">
-        <a *ngFor="let feature of allFeatures" [routerLink]="feature.route" class="module-card">
-          <div class="module-card-icon">
-            <span class="material-symbols-outlined">{{ feature.icon }}</span>
-          </div>
-          <div class="module-card-body">
-            <h3 class="module-card-title">{{ feature.title }}</h3>
-            <p class="module-card-desc">{{ feature.description }}</p>
-          </div>
-          <div class="module-card-arrow">
-            <span class="material-symbols-outlined">arrow_forward</span>
-          </div>
-        </a>
-      </div>
-
-      <div class="btn-center-dev">
-        <a routerLink="/features" class="btn-modules">
-          <span class="material-symbols-outlined">grid_view</span>
-          View All Modules
-        </a>
-      </div>
-
+<!-- ── Inside the workflow (interactive slip) ───────────────── -->
+<section class="band">
+  <div class="wrap split">
+    <div>
+      <div class="eyebrow">Inside the workflow</div>
+      <h2>Catch the change<br>before payday.</h2>
+      <p>
+        A supervisor in Sohar reports six extra hours after the usual cut-off.
+        See how finance can trace the change before it signs off.
+      </p>
+      <a class="line" routerLink="/timesheet-management-software">Explore the workflows</a>
     </div>
-  </section>
 
-  <div class="section-divider"></div>
-
-  <!-- Sub-features sections — UNCHANGED -->
-  <section class="sub-features-section section">
-    <div class="container">
-      <div class="sub-features-content">
-        <div class="sub-features-image">
-          <img src="https://res.cloudinary.com/dn7o89asj/image/upload/v1771583052/eztk7tkfls149iwtpwkj.png"
-            [alt]="seo.altTags[1]" loading="lazy" />
-        </div>
-        <div class="sub-features-text">
-          <h2 class="sub-features-title">HR Management in One System</h2>
-          <p class="hero-description">
-            BriskPeople is a Human Resource Management System that helps businesses manage everyday HR work with less
-            effort and more clarity. From employee records to approvals and documents, our HRMS keeps everything
-            organized so HR teams and managers can focus on people, not paperwork.
-          </p>
-          <ul class="features-list">
-            <li *ngFor="let feature of HR_MANAGEMENT_SIMPLIFIED">
-              <span class="material-symbols-outlined">star</span>
-              <span>{{ feature }}</span>
-            </li>
-          </ul>
-        </div>
+    <div class="slip">
+      <div class="sliptop">
+        <b>Payroll review</b>
+        <small>Illustrative example</small>
       </div>
+      <div class="sliprow"><span>Branch</span><b>Sohar</b></div>
+      <div class="sliprow"><span>Additional time</span><strong>6 hours</strong></div>
+      <div class="sliprow"><span>Owner of next action</span><b>{{ steps[stage].owner }}</b></div>
+      <div class="stamp" aria-live="polite">{{ steps[stage].status }}</div>
+      <button type="button" class="advance-btn" (click)="advance()">{{ steps[stage].action }}</button>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="sub-features-section section">
-    <div class="container">
-      <div class="sub-features-content">
-        <div class="sub-features-text">
-          <h2 class="sub-features-title">Time and Attendance Management</h2>
-          <p class="hero-description">
-            HRMS provides a time and attendance management system that helps businesses record working hours, track
-            attendance, and manage leave in one place. This module reduces manual tracking and keeps attendance data
-            clear for HR teams, managers, and payroll processing.
-          </p>
-          <ul class="features-list">
-            <li *ngFor="let feature of TIME_AND_ATTENDANCE">
-              <span class="material-symbols-outlined">star</span>
-              <span>{{ feature }}</span>
-            </li>
-          </ul>
-        </div>
-        <div class="sub-features-image">
-          <img src="https://res.cloudinary.com/dn7o89asj/image/upload/v1771583212/fxehguvvrgojf4i1p8iy.png"
-            [alt]="seo.altTags[2]" loading="lazy" />
-        </div>
-      </div>
-    </div>
-  </section>
+<!-- ── Plans ────────────────────────────────────────────────── -->
+<section class="wrap block">
+  <div class="eyebrow">The plans</div>
+  <h2>Start where the work piles up.</h2>
+  <div class="cards">
+    <article class="tier">
+      <small>Essentials</small>
+      <h3>A clear record for every employee</h3>
+      <p>For an owner still fielding questions about leave balances and missing documents.</p>
+      <ul>
+        <li>Employee records</li>
+        <li>Onboarding checklists</li>
+        <li>Leave requests and balances</li>
+      </ul>
+      <a class="line" routerLink="/book-demo" [queryParams]="{plan:'Essentials'}">Discuss Essentials</a>
+    </article>
 
-  <section class="sub-features-section section">
-    <div class="container">
-      <div class="sub-features-content">
-        <div class="sub-features-image">
-          <img src="https://res.cloudinary.com/dn7o89asj/image/upload/v1771583029/ngrshiezatdoo2iqkgye.png"
-            [alt]="seo.altTags[3]" loading="lazy" />
-        </div>
-        <div class="sub-features-text">
-          <h3 class="sub-features-title">Payroll Management System</h3>
-          <p class="hero-description">
-            BriskPeople offers a payroll management system that helps businesses calculate salaries, manage deductions,
-            and keep payroll records accurate. This payroll module works alongside attendance data to support timely
-            salary processing and reduce payroll errors.
-          </p>
-          <ul class="features-list">
-            <li *ngFor="let feature of PAYROLL_MANAGEMENT">
-              <span class="material-symbols-outlined">star</span>
-              <span>{{ feature }}</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
+    <article class="tier tier-dark">
+      <small>Operations</small>
+      <h3>A smoother payroll close</h3>
+      <p>For teams reconciling attendance, overtime and salary changes at the end of each month.</p>
+      <ul>
+        <li>Everything in Essentials</li>
+        <li>Attendance and overtime</li>
+        <li>Payroll calculations and approvals</li>
+      </ul>
+      <a class="line" routerLink="/book-demo" [queryParams]="{plan:'Operations'}">Discuss Operations</a>
+    </article>
 
-  <section class="sub-features-section section">
-    <div class="container">
-      <div class="sub-features-content">
-        <div class="sub-features-text">
-          <h2 class="sub-features-title">Performance Management Systems</h2>
-          <p class="hero-description">
-            BriskPeople offers performance management systems within its Human Resource Management System to help
-            businesses track employee progress, set clear goals, and review performance over time.
-          </p>
-          <ul class="features-list">
-            <li *ngFor="let feature of PERFORMANCE_MANAGEMENT">
-              <span class="material-symbols-outlined">star</span>
-              <span>{{ feature }}</span>
-            </li>
-          </ul>
-        </div>
-        <div class="sub-features-image">
-          <img src="https://res.cloudinary.com/dn7o89asj/image/upload/v1771584025/d5qk8fp1gppncseixbj3.png"
-            [alt]="seo.altTags[4]" loading="lazy" />
-        </div>
-      </div>
-    </div>
-  </section>
+    <article class="tier tier-warm">
+      <small>Growth</small>
+      <h3>Visibility as teams expand</h3>
+      <p>For owners delegating to managers who need to track project time and develop their people.</p>
+      <ul>
+        <li>Everything in Operations</li>
+        <li>Project timesheets</li>
+        <li>Goals and performance reviews</li>
+      </ul>
+      <a class="line" routerLink="/book-demo" [queryParams]="{plan:'Growth'}">Discuss Growth</a>
+    </article>
+  </div>
+</section>
 
-  <!-- Social Proof — UNCHANGED -->
-  <section class="social-proof-section section-sm">
-    <div class="container">
-      <p class="social-proof-text">Trusted by the world's most innovative teams</p>
-      <div class="logo-slider" aria-label="Partner logos">
-        <div class="logo-track">
-          <div class="logo-slide"><img src="/Codified.png" alt="Codified" loading="lazy" /></div>
-          <div class="logo-slide"><img src="/railsware.png" alt="Railsware" loading="lazy" /></div>
-          <div class="logo-slide"><img src="/Zivtech.png" alt="Zivtech" loading="lazy" /></div>
-          <div class="logo-slide"><img src="/Codified.png" alt="Codified" loading="lazy" /></div>
-          <div class="logo-slide"><img src="/railsware.png" alt="Railsware" loading="lazy" /></div>
-          <div class="logo-slide"><img src="/Zivtech.png" alt="Zivtech" loading="lazy" /></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══════════════════════════════════════════════════════════
-       BLOG SECTION — like FlowHCM reference
-       3-col cards: top image, blue bottom with title + excerpt + Read More
-       ══════════════════════════════════════════════════════════ -->
-  <section class="blogs-section section">
-    <div class="container">
-
-      <div class="section-header text-center">
-        <span class="section-eyebrow">Insights & Resources</span>
-        <h2 class="blogs-title">Latest Blogs</h2>
-        <p class="section-description">
-          Stay up to date with the latest HR trends, best practices, and product updates from the BriskPeople team.
-        </p>
-      </div>
-
-      <div class="blogs-grid">
-        <a *ngFor="let blog of latestBlogs" [routerLink]="blog.route" class="blog-card">
-          <!-- Top: image -->
-          <div class="blog-card-image">
-            <img [src]="blog.image" [alt]="blog.title" loading="lazy" />
-            <span class="blog-type-badge">{{ blog.type }}</span>
-          </div>
-          <!-- Bottom: blue content -->
-          <div class="blog-card-body">
-            <h3 class="blog-card-title">{{ blog.title }}</h3>
-            <p class="blog-card-excerpt">{{ blog.excerpt }}</p>
-            <div class="blog-card-footer">
-              <span class="blog-date">
-                <span class="material-symbols-outlined">calendar_today</span>
-                {{ blog.date }}
-              </span>
-              <span class="blog-read-more">
-                Read More
-                <span class="material-symbols-outlined">arrow_forward</span>
-              </span>
-            </div>
-          </div>
-        </a>
-      </div>
-
-      <div class="btn-center-dev">
-        <a routerLink="/blog" class="btn-modules">
-          <span class="material-symbols-outlined">article</span>
-          View All Blogs
-        </a>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- CTA Section — UNCHANGED -->
-  <section class="cta-section section-sm">
-    <div class="container">
-      <app-card [elevated]="true" class="cta-card">
-        <div class="cta-content text-center">
-          <h2>Ready to simplify your HR?</h2>
-          <p>
-            Join thousands of businesses that trust our platform to manage their most important asset—their people.
-          </p>
-          <div class="cta-actions">
-            <a routerLink="/sign-up" class="btn btn-primary btn-lg">Get started</a>
-            <a routerLink="/pricing" class="btn btn-ghost btn-lg">Learn more →</a>
-          </div>
-        </div>
-      </app-card>
-    </div>
-  </section>
-
-</div>
+<!-- ── Modules catalogue ────────────────────────────────────── -->
+<section class="wrap block" style="padding-top:0;">
+  <div class="eyebrow">Everything in one place</div>
+  <h2>The modules behind the work.</h2>
+  <div class="catalogue">
+    <a *ngFor="let f of allFeatures" class="guide module-card" [routerLink]="f.route">
+      <span class="module-icon material-symbols-outlined">{{ f.icon }}</span>
+      <h3 class="module-title">{{ f.title }}</h3>
+      <p>{{ f.description }}</p>
+      <span class="line">Explore {{ f.title }}</span>
+    </a>
+  </div>
+</section>

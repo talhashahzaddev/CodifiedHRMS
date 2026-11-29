@@ -4,12 +4,13 @@
 
       <!-- ── Brand Section ──────────────────────────────────── -->
       <div class="footer-brand">
-        <a routerLink="/" class="logo">
-          <img src="BriskLogo.png" alt="BriskPeople" class="logo-img" />
-          <span class="logo-text">BriskPeople</span>
+        <a [routerLink]="isAr ? '/ar' : '/'" class="logo" aria-label="BriskPeople home">
+          <span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="logo-text"><b>Brisk</b>People</span>
         </a>
         <p class="brand-description">
-          The all-in-one platform for modern HR management. Simplify your processes and empower your team.
+          {{ t('People, payroll and projects for businesses in Oman — one calm, considered platform for owners managing branches and growing teams.',
+               'الموظفون والرواتب والمشاريع للشركات في عُمان — منصة واحدة هادئة ومدروسة لأصحاب الأعمال الذين يديرون الفروع والفرق النامية.') }}
         </p>
         <div class="app-badges">
           <a href="#" class="app-badge" aria-label="Download on App Store">
@@ -31,7 +32,7 @@
 
       <!-- ── Top Modules ────────────────────────────────────── -->
       <div class="footer-column">
-        <h4>Top Modules</h4>
+        <h4>{{ t('Top Modules','أهم الوحدات') }}</h4>
         <ul>
           <li><a routerLink="/ai-assistant">AI Assistant</a></li>
           <li><a routerLink="/attendance-management">Attendance Management</a></li>
@@ -45,7 +46,7 @@
 
       <!-- ── Navigate ───────────────────────────────────────── -->
       <div class="footer-column">
-        <h4>Navigate</h4>
+        <h4>{{ t('Navigate','التنقّل') }}</h4>
         <ul>
           <li><a routerLink="/">Home</a></li>
           <li><a routerLink="/features">Features</a></li>
@@ -60,7 +61,7 @@
 
       <!-- ── Connect With Us ────────────────────────────────── -->
       <div class="footer-column">
-        <h4>Connect With Us</h4>
+        <h4>{{ t('Connect With Us','تواصل معنا') }}</h4>
         <ul class="contact-list">
           <li>
             <a href="tel:+12244615308" class="contact-item">
@@ -102,39 +103,28 @@
 
       <!-- ── Visit Us ────────────────────────────────────────── -->
       <div class="footer-column">
-        <h4>Visit Us</h4>
+        <h4>{{ t('Visit Us','زرنا') }}</h4>
         <ul class="address-list">
 
           <li class="address-entry">
             <span class="address-country">
               <span class="material-symbols-outlined">flag</span>
-              United States &ndash; New York
+              Oman &ndash; Muscat
             </span>
-            <a href="https://maps.google.com/?q=3500+Lexington+Ave,+Suite+1500,+New+York,+NY+10036" target="_blank" rel="noopener" class="address-item">
+            <a href="https://maps.google.com/?q=Muscat,+Oman" target="_blank" rel="noopener" class="address-item">
               <span class="material-symbols-outlined">location_on</span>
-              <span>3500 Lexington Ave, Suite 1500, New York, NY 10036, USA</span>
+              <span>Al Khuwair, Muscat, Sultanate of Oman</span>
             </a>
           </li>
 
           <li class="address-entry">
             <span class="address-country">
               <span class="material-symbols-outlined">flag</span>
-              United States &ndash; Texas
+              Oman &ndash; Sohar
             </span>
-            <a href="https://maps.google.com/?q=1700+Pacific+Ave,+Suite+2100,+Dallas,+TX+75201" target="_blank" rel="noopener" class="address-item">
+            <a href="https://maps.google.com/?q=Sohar,+Oman" target="_blank" rel="noopener" class="address-item">
               <span class="material-symbols-outlined">location_on</span>
-              <span>1700 Pacific Ave, Suite 2100, Dallas, TX 75201, USA</span>
-            </a>
-          </li>
-          
-          <li class="address-entry">
-            <span class="address-country">
-              <span class="material-symbols-outlined">flag</span>
-              Pakistan
-            </span>
-            <a href="https://maps.app.goo.gl/Ut6WdCBQLQqfx7En6?g_st=aw" target="_blank" rel="noopener" class="address-item">
-              <span class="material-symbols-outlined">location_on</span>
-              <span>Office 17, 5th Floor, Goldmine Plaza, Ichra, Lahore, Pakistan</span>
+              <span>Sohar, Al Batinah North, Sultanate of Oman</span>
             </a>
           </li>
 
@@ -147,7 +137,7 @@
     <div class="footer-free-resources">
       <div class="free-resources-header">
         <span class="material-symbols-outlined free-resources-icon">construction</span>
-        <h4>Free Resources & Tools</h4>
+        <h4>{{ t('Free Resources & Tools','موارد وأدوات مجانية') }}</h4>
         <p>28 free calculators &amp; generators — no sign-up, no cost, ever.</p>
       </div>
       <div class="free-resources-columns">
@@ -200,7 +190,7 @@
 
     <!-- ── Copyright ───────────────────────────────────────── -->
     <div class="footer-bottom">
-      <p>Copyright &copy; {{ currentYear }} BriskPeople. All rights reserved.</p>
+      <p>{{ t('Copyright © ' + currentYear + ' BriskPeople. All rights reserved.', '© ' + currentYear + ' BriskPeople. جميع الحقوق محفوظة.') }}</p>
     </div>
   </div>
 </footer>

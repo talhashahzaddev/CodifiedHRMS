@@ -37,7 +37,7 @@
 
     .hero-description {
       font-size: var(--font-size-lg);
-      color: #1e293b !important;
+      color: #385752 !important;
       margin-bottom: var(--spacing-xs);
       font-weight: 500;
     }
@@ -56,7 +56,7 @@
     padding: var(--spacing-sm) var(--spacing-lg);
     border-radius: var(--border-radius-md);
     font-weight: 500;
-    color: #1e293b !important;
+    color: #385752 !important;
     transition: all var(--transition-fast);
 
     &.active {
@@ -94,7 +94,7 @@
   }
 
   p {
-    color: #1e293b;
+    color: #385752;
     font-size: var(--font-size-lg);
   }
 

@@ -10,6 +10,40 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/features/features.component').then(m => m.FeaturesComponent)
   },
   {
+    path: 'workflows',
+    loadComponent: () => import('./pages/workflows/workflows.component').then(m => m.WorkflowsComponent)
+  },
+  {
+    path: 'oman-guide',
+    loadComponent: () => import('./pages/oman-guide/oman-guide.component').then(m => m.OmanGuideComponent)
+  },
+
+  // ── Arabic (RTL) pages ────────────────────────────────────
+  {
+    path: 'ar',
+    loadComponent: () => import('./pages/ar/ar-home.component').then(m => m.ArHomeComponent)
+  },
+  {
+    path: 'ar/workflows',
+    loadComponent: () => import('./pages/ar/ar-workflows.component').then(m => m.ArWorkflowsComponent)
+  },
+  {
+    path: 'ar/plans',
+    loadComponent: () => import('./pages/ar/ar-plans.component').then(m => m.ArPlansComponent)
+  },
+  {
+    path: 'ar/oman-guide',
+    loadComponent: () => import('./pages/ar/ar-oman-guide.component').then(m => m.ArOmanGuideComponent)
+  },
+  {
+    path: 'ar/features',
+    loadComponent: () => import('./pages/ar/ar-features.component').then(m => m.ArFeaturesComponent)
+  },
+  {
+    path: 'ar/demo',
+    loadComponent: () => import('./pages/ar/ar-demo.component').then(m => m.ArDemoComponent)
+  },
+  {
     path: 'pricing',
     loadComponent: () => import('./pages/pricing/pricing.component').then(m => m.PricingComponent)
   },

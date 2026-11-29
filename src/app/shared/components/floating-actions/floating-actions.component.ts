@@ -160,7 +160,7 @@ import { CdkDrag } from '@angular/cdk/drag-drop';
       align-items: center;
       justify-content: center;
       color: white;
-      background: linear-gradient(135deg, #0071e6, #0ea5e9);
+      background: linear-gradient(135deg, #113e39, #0a6258);
       box-shadow: 0 4px 16px rgba(0, 113, 230, 0.4);
       transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
       flex-shrink: 0;
@@ -203,7 +203,7 @@ import { CdkDrag } from '@angular/cdk/drag-drop';
     }
 
     .scroll-top-btn:hover {
-      background: #334155;
+      background: #4f6d66;
       transform: translateY(-2px);
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
     }

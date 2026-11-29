@@ -50,7 +50,7 @@
 
 // ── Tool Header ───────────────────────────────────────────────────────────────
 .tool-header {
-  background: linear-gradient(135deg, rgba(240, 247, 255, 0.97) 0%, rgba(235, 245, 255, 0.94) 100%);
+  background: linear-gradient(135deg, rgba(229, 238, 230, 0.97) 0%, rgba(240, 243, 233, 0.94) 100%);
   border-bottom: 1px solid var(--gray-100);
   padding: var(--spacing-2xl) 0 var(--spacing-xl);
 
@@ -629,7 +629,7 @@
 
 // ── Formula Block ─────────────────────────────────────────────────────────────
 .formula-block {
-  background: linear-gradient(135deg, var(--primary-50), rgba(240, 248, 255, 0.8));
+  background: linear-gradient(135deg, var(--primary-50), rgba(240, 243, 233, 0.8));
   border: 1px solid rgba(12, 142, 255, 0.2);
   border-radius: var(--border-radius-lg);
   padding: var(--spacing-xl);
@@ -759,8 +759,8 @@
   &--yellow { background: rgba(254, 243, 199, 0.3); border-color: rgba(245, 158, 11, 0.25); h3 { color: #92400e; } .material-symbols-outlined { color: var(--warning); } }
   &--orange { background: rgba(255, 237, 213, 0.3); border-color: rgba(249, 115, 22, 0.25); h3 { color: #9a3412; } .material-symbols-outlined { color: #f97316; } }
   &--red    { background: rgba(254, 226, 226, 0.3); border-color: rgba(239, 68, 68, 0.25);  h3 { color: #991b1b; } .material-symbols-outlined { color: var(--error); } }
-  &--blue   { background: rgba(219, 234, 254, 0.3); border-color: rgba(59, 130, 246, 0.25); h3 { color: #1e40af; } .material-symbols-outlined { color: #3b82f6; } }
-  &--purple { background: rgba(237, 233, 254, 0.3); border-color: rgba(139, 92, 246, 0.25); h3 { color: #5b21b6; } .material-symbols-outlined { color: #8b5cf6; } }
+  &--blue   { background: rgba(214, 230, 220, 0.4); border-color: rgba(10, 98, 88, 0.25); h3 { color: #113e39; } .material-symbols-outlined { color: #0a6258; } }
+  &--purple { background: rgba(244, 232, 190, 0.4); border-color: rgba(197, 134, 54, 0.3); h3 { color: #6b541c; } .material-symbols-outlined { color: #c58636; } }
 }
 
 // ── FAQ Accordion ─────────────────────────────────────────────────────────────
@@ -910,7 +910,7 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--spacing-xl);
-    background: linear-gradient(135deg, rgba(240, 247, 255, 0.95), rgba(250, 245, 255, 0.85));
+    background: linear-gradient(135deg, rgba(229, 238, 230, 0.95), rgba(247, 239, 221, 0.85));
     border: 1px solid rgba(185, 223, 255, 0.5);
     border-radius: var(--border-radius-xl);
     padding: var(--spacing-2xl);

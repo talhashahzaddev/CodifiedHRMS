@@ -1,56 +1,31 @@
-<div class="features-page">
-  <!-- Hero Section -->
-  <section class="page-hero section-sm">
-    <div class="container">
-      <div class="hero-content text-center">
-        <h1>All Your HR Tools, All in One Place</h1>
-        <p class="hero-description">
-          Our comprehensive platform simplifies every aspect of HR management, from payroll to performance reviews, 
-          freeing you up to focus on what matters most: your people.
-        </p>
-      </div>
-    </div>
-  </section>
+<!-- ══ FEATURES — BriskPeople Oman (editorial catalogue) ══ -->
+<section class="wrap block">
+  <div class="eyebrow"><span class="flag-chip"></span>Features</div>
+  <h1>Explore the eight HR modules.</h1>
+  <p class="intro">
+    Choose the workflow you want to see. For Oman, confirm which modules,
+    languages and payroll settings are included in your quote.
+  </p>
 
-  <!-- Features Grid -->
-  <section class="features-section section">
-    <div class="container">
-      <div class="section-header text-center">
-        <span class="section-eyebrow">Complete HRMS Solution</span>
-        <h2 class="features-title">Our Core Modules</h2>
-      </div>
-      <div class="features-grid">
-        <a *ngFor="let feature of features" [routerLink]="feature.route" class="feature-card">
-          <div class="feature-card-icon">
-            <span class="material-symbols-outlined">{{ feature.icon }}</span>
-          </div>
-          <div class="feature-card-body">
-            <h3 class="feature-card-title">{{ feature.title }}</h3>
-            <p class="feature-card-desc">{{ feature.description }}</p>
-          </div>
-          <div class="feature-card-arrow">
-            <span class="material-symbols-outlined">arrow_forward</span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
+  <div class="catalogue">
+    <article class="guide" *ngFor="let f of features">
+      <span class="module-icon material-symbols-outlined">{{ f.icon }}</span>
+      <h2>{{ f.title }}</h2>
+      <p>{{ f.description }}</p>
+      <a class="line" [routerLink]="f.route">Full module details · {{ f.title }}</a>
+    </article>
+  </div>
 
-  <!-- CTA Section -->
-  <section class="cta-section section-sm">
-    <div class="container">
-      <app-card [elevated]="true" class="cta-card">
-        <div class="cta-content text-center">
-          <h2>Ready to Transform Your HR?</h2>
-          <p>
-            See how our all-in-one platform can streamline your processes and empower your team.
-          </p>
-          <div class="cta-actions">
-            <a routerLink="/sign-up" class="btn btn-primary btn-lg">Sign Up</a>
-          </div>
-        </div>
-      </app-card>
-    </div>
-  </section>
-</div>
+  <a class="btn-ink" routerLink="/book-demo">Request a demo</a>
 
+  <aside class="ed-aside" style="margin-top:28px;">
+    <h3>Free tools and account access</h3>
+    <div class="resource-links" style="margin-top:14px;">
+      <a class="line" routerLink="/free-workforce-tools">Workforce calculators</a>
+      <a class="line" routerLink="/free-tools">Utility tools</a>
+      <a class="line" routerLink="/pricing">Plans and pricing</a>
+      <a class="line" href="https://login.briskpeople.com">Customer login</a>
+      <a class="line" routerLink="/sign-up">Create an account</a>
+    </div>
+  </aside>
+</section>

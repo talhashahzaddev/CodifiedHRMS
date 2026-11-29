@@ -1,124 +1,57 @@
-<div class="pricing-page">
-  <!-- Hero Section -->
-  <section class="page-hero section">
-    <div class="container">
-      <div class="hero-content text-center">
-        <h1>BriskPeople HRMS Software Pricing for Your Business</h1>
-        <p class="hero-description">
-         BriskPeople offers HRMS pricing plans designed for businesses of all sizes. Pay based on your employee count and move between plans as your team grows. Start free and upgrade anytime without long-term commitments.
-        </p>
+<!-- ══ PLANS — BriskPeople Oman (editorial) ══ -->
+<section class="wrap block">
+  <div class="eyebrow"><span class="flag-chip"></span>Plans</div>
+  <h1>Choose your starting point.</h1>
+  <p class="intro">
+    Choose by the work your team needs to bring under control. Request a scoped
+    quote in OMR for your headcount, setup and rollout.
+  </p>
 
-        <!-- Billing Toggle -->
-        <div class="billing-toggle">
-          <button [class.active]="billingCycle === 'monthly'" (click)="onBillingCycleChange('monthly')"
-            class="toggle-btn">
-            Monthly
-          </button>
-          <button [class.active]="billingCycle === 'annual'" (click)="onBillingCycleChange('annual')"
-            class="toggle-btn">
-            Annual <span class="save-badge">Save 20%</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
+  <div class="cards">
+    <article class="tier">
+      <small>Essentials</small>
+      <h3>A clear record for every employee</h3>
+      <p>For an owner still fielding questions about leave balances and missing documents.</p>
+      <ul>
+        <li>Employee records</li>
+        <li>Onboarding checklists</li>
+        <li>Leave requests and balances</li>
+      </ul>
+      <a class="line" routerLink="/book-demo" [queryParams]="{plan:'Essentials'}">Discuss Essentials</a>
+    </article>
 
-  <!-- Pricing Cards -->
-  <section class="pricing-section section">
-    <div class="container">
+    <article class="tier tier-dark">
+      <small>Operations</small>
+      <h3>A smoother payroll close</h3>
+      <p>For teams reconciling attendance, overtime and salary changes at the end of each month.</p>
+      <ul>
+        <li>Everything in Essentials</li>
+        <li>Attendance and overtime</li>
+        <li>Payroll calculations and approvals</li>
+      </ul>
+      <a class="line" routerLink="/book-demo" [queryParams]="{plan:'Operations'}">Discuss Operations</a>
+    </article>
 
-      <!-- Loading State -->
-      <div *ngIf="isLoading" class="loading-container">
-        <div class="loading-spinner"></div>
-        <p>Loading subscription plans...</p>
-      </div>
+    <article class="tier tier-warm">
+      <small>Growth</small>
+      <h3>Visibility as teams expand</h3>
+      <p>For owners delegating to managers who need to track project time and develop their people.</p>
+      <ul>
+        <li>Everything in Operations</li>
+        <li>Project timesheets</li>
+        <li>Goals and performance reviews</li>
+      </ul>
+      <a class="line" routerLink="/book-demo" [queryParams]="{plan:'Growth'}">Discuss Growth</a>
+    </article>
+  </div>
 
-      <!-- Error State -->
-      <div *ngIf="error && !isLoading" class="error-container">
-        <p class="error-message">{{ error }}</p>
-      </div>
-
-      <!-- Pricing Grid — all plans side by side, no carousel -->
-      <div *ngIf="!isLoading && !error" class="pricing-grid">
-        <div
-          *ngFor="let plan of allPlans; let i = index"
-          class="pricing-card"
-          [class.featured-plan]="plan.isPopular">
-
-          <!-- Badge slot — every card gets this fixed-height row.
-               Empty/transparent on regular cards, green on featured.
-               This keeps ALL card content perfectly row-aligned. -->
-          <div class="badge-slot">
-            <span *ngIf="plan.isPopular" class="recommended-bar">Recommended</span>
-          </div>
-
-          <div class="card-inner">
-            <!-- Plan Name -->
-            <div class="plan-name-row">
-              <h3>{{ plan.name }}</h3>
-            </div>
-
-            <!-- Description -->
-            <p class="plan-description" [innerHTML]="formatDescription(plan.description)"></p>
-
-            <!-- Price -->
-            <div class="plan-price">
-              <span class="price-amount">{{ getPriceLabel(plan) }}</span>
-              <span *ngIf="!plan.isCustom" class="price-period">
-                /{{ billingCycle === 'monthly' ? 'month' : 'year' }}
-              </span>
-            </div>
-
-            <!-- CTA -->
-            <div class="pricing-actions">
-              <a *ngIf="!plan.isCustom" routerLink="/sign-up"
-                class="btn btn-primary" [class.btn-outline]="!plan.isPopular">
-                Start Free Trial
-              </a>
-              <a *ngIf="plan.isCustom" routerLink="/sign-up" class="btn btn-primary">
-                Contact Us
-              </a>
-            </div>
-
-            <!-- Divider -->
-            <div class="plan-divider"></div>
-
-            <!-- Features -->
-            <div class="plan-features">
-              <div *ngFor="let feature of plan.features" class="feature-item">
-                <span class="material-symbols-outlined check-icon">play_arrow</span>
-                <span>{{ feature }}</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- FAQ Section -->
-  <section class="faq-section section">
-    <div class="container">
-      <h2 class="section-title">Frequently asked questions</h2>
-
-      <div class="faq-list">
-
-        <div class="faq-item" *ngFor="let faq of faqs; let i = index"
-          [class.open]="openFaqIndex === i" (click)="toggleFaq(i)">
-          <div class="faq-summary">
-            <span class="material-symbols-outlined faq-chevron">
-              {{ openFaqIndex === i ? 'expand_more' : 'chevron_right' }}
-            </span>
-            <span class="faq-question">{{ faq.question }}</span>
-          </div>
-          <div class="faq-body" *ngIf="openFaqIndex === i">
-            <p>{{ faq.answer }}</p>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-</div>
+  <aside class="ed-aside">
+    <h3>What goes into the quote?</h3>
+    <p>
+      Bring your employee count, number of locations and current payroll process.
+      Ask for recurring fees, migration, training and any bank-specific work as
+      separate items.
+    </p>
+    <a class="line" routerLink="/features">Explore all eight modules</a>
+  </aside>
+</section>

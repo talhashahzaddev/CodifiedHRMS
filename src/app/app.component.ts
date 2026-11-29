@@ -1,10 +1,11 @@
 import { Component, OnInit, PLATFORM_ID, Inject } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
+import { isPlatformBrowser, DOCUMENT } from '@angular/common';
 import { RouterOutlet, Router, NavigationEnd } from '@angular/router';
 import { HeaderComponent } from './layout/header/header.component';
 import { FooterComponent } from './layout/footer/footer.component';
 import { FloatingActionsComponent } from './shared/components/floating-actions/floating-actions.component';
 import { ChatService } from './core/services/chat.service';
+import { LanguageService } from './core/services/language.service';
 import { filter } from 'rxjs';
 
 @Component({
@@ -28,8 +29,7 @@ import { filter } from 'rxjs';
       display: flex;
       flex-direction: column;
       min-height: 100vh;
-      background: linear-gradient(135deg, var(--primary-50) 0%, var(--accent-50) 100%);
-      background-attachment: fixed;
+      background: var(--paper);
     }
 
     .main-content {
@@ -45,10 +45,29 @@ export class AppComponent implements OnInit {
   constructor(
     private chatService: ChatService,
     private router: Router,
+    private language: LanguageService,
+    @Inject(DOCUMENT) private document: Document,
     @Inject(PLATFORM_ID) private platformId: Object
   ) {}
 
+  /** Apply text direction + language based on the active URL (works in SSR too). */
+  private applyLang(url: string): void {
+    const isAr = url === '/ar' || url.startsWith('/ar/');
+    this.language.set(isAr ? 'ar' : 'en');
+    const html = this.document.documentElement;
+    if (html) {
+      html.setAttribute('dir', isAr ? 'rtl' : 'ltr');
+      html.setAttribute('lang', isAr ? 'ar' : 'en');
+    }
+  }
+
   ngOnInit(): void {
+    // Direction/language must apply on both server and browser renders
+    this.applyLang(this.router.url);
+    this.router.events
+      .pipe(filter(event => event instanceof NavigationEnd))
+      .subscribe((event: NavigationEnd) => this.applyLang(event.urlAfterRedirects));
+
     if (!isPlatformBrowser(this.platformId)) return;
 
     // Set page title

@@ -1,6 +1,8 @@
 import { Component, OnInit, OnDestroy, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { RouterModule, Router, NavigationEnd } from '@angular/router';
+import { Subscription, filter } from 'rxjs';
+import { LanguageService } from '../../core/services/language.service';
 
 @Component({
   selector: 'app-header',
@@ -14,6 +16,47 @@ export class HeaderComponent implements OnInit, OnDestroy {
   isScrolled = false;
   isDropdownOpen = false;        // desktop mega dropdown
   isMobileDropdownOpen = false;  // mobile accordion
+
+  // ── Language (stable fields — recomputed only on navigation) ──
+  isAr = false;
+  toggleHref = '/ar';
+  toggleLabel = 'العربية';
+  navItems: { label: string; link?: string; dropdown?: boolean }[] = [];
+  featuresLabel = 'Features';
+  demoLink = '/book-demo';
+  demoLabel = 'Request a demo';
+  loginLabel = 'Login';
+  private sub?: Subscription;
+
+  private readonly navEn: { label: string; link?: string; dropdown?: boolean }[] = [
+    { label: 'Home', link: '/' },
+    { label: 'Features', dropdown: true },
+    { label: 'Pricing', link: '/pricing' },
+    { label: 'About', link: '/about' },
+    { label: 'Blog', link: '/blog' }
+  ];
+  private readonly navAr: { label: string; link?: string; dropdown?: boolean }[] = [
+    { label: 'الرئيسية', link: '/ar' },
+    { label: 'المزايا', dropdown: true },
+    { label: 'سير العمل', link: '/ar/workflows' },
+    { label: 'الباقات', link: '/ar/plans' },
+    { label: 'دليل عُمان', link: '/ar/oman-guide' }
+  ];
+
+  constructor(private router: Router, private language: LanguageService) {}
+
+  private syncLang(url: string): void {
+    this.isAr = this.language.isAr;
+    this.toggleHref = this.language.toggleUrl(url);
+    this.toggleLabel = this.isAr ? 'English' : 'العربية';
+    // Assign STABLE array references (never a fresh array per change-detection
+    // cycle) so *ngFor + routerLinkActive don't churn into an infinite loop.
+    this.navItems = this.isAr ? this.navAr : this.navEn;
+    this.featuresLabel = this.isAr ? 'المزايا' : 'Features';
+    this.demoLink = this.isAr ? '/ar/demo' : '/book-demo';
+    this.demoLabel = this.isAr ? 'اطلب عرضاً' : 'Request a demo';
+    this.loginLabel = this.isAr ? 'تسجيل الدخول' : 'Login';
+  }
 
   @HostListener('window:scroll', [])
   onWindowScroll(): void {
@@ -29,8 +72,16 @@ export class HeaderComponent implements OnInit, OnDestroy {
     }
   }
 
-  ngOnInit(): void {}
-  ngOnDestroy(): void {}
+  ngOnInit(): void {
+    this.syncLang(this.router.url);
+    this.sub = this.router.events
+      .pipe(filter(e => e instanceof NavigationEnd))
+      .subscribe((e: NavigationEnd) => this.syncLang(e.urlAfterRedirects));
+  }
+
+  ngOnDestroy(): void {
+    this.sub?.unsubscribe();
+  }
 
   toggleMenu(): void {
     this.isMenuOpen = !this.isMenuOpen;
