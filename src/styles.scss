@@ -146,6 +146,10 @@ body {
   overflow-x: hidden;
   margin: 0;
   padding: 0;
+  /* Never fake-bold Instrument Serif (it only has a 400 weight); inherited
+     by every element so any serif text requesting 600–800 still renders
+     crisp. DM Sans / Inter keep real bold because those weights are loaded. */
+  font-synthesis-weight: none;
 }
 
 /* ===== Typography — Editorial serif display ===== */
@@ -157,6 +161,10 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--text-primary);
   margin-bottom: var(--spacing-md);
   text-wrap: balance;
+  /* Instrument Serif ships only a 400 weight; stop the browser from
+     faux-bolding it when components request 600–800 (looks distorted).
+     DM Sans headings keep their real bold because it has those weights. */
+  font-synthesis-weight: none;
 }
 
 h1 {
