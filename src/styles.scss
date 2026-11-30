@@ -221,9 +221,7 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 11px;
-  font-family: var(--font-family);
-  font-weight: 650;
-  font-size: 0.77rem;
+  font: 650 0.77rem/1.5 Arial, sans-serif;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--green);
@@ -490,7 +488,7 @@ input, textarea, select {
   padding: clamp(40px, 5.5vw, 80px) clamp(20px, 4vw, 44px);
 }
 .hero h1 { font-size: clamp(3.1rem, 5.5vw, 5.9rem); margin: 24px 0; }
-.hero h1 em { font-weight: normal; font-style: normal; color: #398074; }
+.hero h1 em { font-weight: normal; font-style: italic; color: #398074; }
 .hero p, .intro, .split p, .guide p {
   font-size: 1.13rem;
   color: var(--body);

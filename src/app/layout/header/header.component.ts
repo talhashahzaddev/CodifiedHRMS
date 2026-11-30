@@ -29,18 +29,16 @@ export class HeaderComponent implements OnInit, OnDestroy {
   private sub?: Subscription;
 
   private readonly navEn: { label: string; link?: string; dropdown?: boolean }[] = [
-    { label: 'Home', link: '/' },
-    { label: 'Features', dropdown: true },
-    { label: 'Pricing', link: '/pricing' },
-    { label: 'About', link: '/about' },
-    { label: 'Blog', link: '/blog' }
+    { label: 'Workflows', link: '/workflows' },
+    { label: 'Plans', link: '/pricing' },
+    { label: 'Oman guide', link: '/oman-guide' },
+    { label: 'Features', dropdown: true }
   ];
   private readonly navAr: { label: string; link?: string; dropdown?: boolean }[] = [
-    { label: 'الرئيسية', link: '/ar' },
-    { label: 'المزايا', dropdown: true },
     { label: 'سير العمل', link: '/ar/workflows' },
     { label: 'الباقات', link: '/ar/plans' },
-    { label: 'دليل عُمان', link: '/ar/oman-guide' }
+    { label: 'دليل عُمان', link: '/ar/oman-guide' },
+    { label: 'المزايا', dropdown: true }
   ];
 
   constructor(private router: Router, private language: LanguageService) {}
