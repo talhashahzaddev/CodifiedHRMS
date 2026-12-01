@@ -452,13 +452,14 @@ input, textarea, select {
 
 /* ── Hero ─────────────────────────────────────────────────── */
 .hero {
+  --hero-title-size: clamp(3.1rem, 5.5vw, 5.9rem);
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 5%;
   align-items: center;
   padding-block: clamp(40px, 5.5vw, 80px);
 }
-.hero h1 { font-size: clamp(3.1rem, 5.5vw, 5.9rem); margin: 24px 0; }
+.hero h1 { font-size: var(--hero-title-size); margin: 24px 0; }
 .hero h1 em { font-weight: normal; font-style: italic; color: #398074; }
 .hero p, .intro, .split p, .guide p {
   font-size: var(--font-size-intro);
@@ -636,8 +637,7 @@ input, textarea, select {
 }
 @media (max-width: 680px) {
   .hero, .split, .cards, .workflow, .demogrid { grid-template-columns: 1fr; }
-  .hero { padding-block: 35px; }
-  .hero h1 { font-size: clamp(3.1rem, 11vw, 4.3rem); }
+  .hero { --hero-title-size: clamp(3.1rem, 11vw, 4.3rem); padding-block: 35px; }
   .art { aspect-ratio: 1.65; }
   .split, .demogrid { gap: 28px; }
   .tier { padding: 24px; }

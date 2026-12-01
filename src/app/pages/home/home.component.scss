@@ -5,6 +5,15 @@
 
 :host { display: block; }
 
+.herotext {
+  container-type: inline-size;
+
+  h1 {
+    // Keep the longer italic line within the text column as the grid narrows.
+    font-size: min(var(--hero-title-size), 13.8cqi);
+  }
+}
+
 .module-card {
   display: flex;
   flex-direction: column;
