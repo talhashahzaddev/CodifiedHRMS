@@ -4,7 +4,6 @@ import { RouterOutlet, Router, NavigationEnd } from '@angular/router';
 import { HeaderComponent } from './layout/header/header.component';
 import { FooterComponent } from './layout/footer/footer.component';
 import { FloatingActionsComponent } from './shared/components/floating-actions/floating-actions.component';
-import { ChatService } from './core/services/chat.service';
 import { LanguageService } from './core/services/language.service';
 import { filter } from 'rxjs';
 
@@ -43,7 +42,6 @@ export class AppComponent implements OnInit {
   private baseUrl = 'https://www.briskpeople.com'; // your live domain
 
   constructor(
-    private chatService: ChatService,
     private router: Router,
     private language: LanguageService,
     @Inject(DOCUMENT) private document: Document,
@@ -84,10 +82,6 @@ export class AppComponent implements OnInit {
         this.setCanonical(event.urlAfterRedirects);
       });
 
-    // Load chat widget after a short delay
-    setTimeout(() => {
-      this.chatService.loadTawkTo();
-    }, 1000);
   }
 
   private setFavicon(): void {
