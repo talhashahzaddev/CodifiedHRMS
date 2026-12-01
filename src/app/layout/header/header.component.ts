@@ -12,33 +12,28 @@ import { LanguageService } from '../../core/services/language.service';
   styleUrls: ['./header.component.scss']
 })
 export class HeaderComponent implements OnInit, OnDestroy {
-  isMenuOpen = false;
   isScrolled = false;
   isDropdownOpen = false;        // desktop mega dropdown
-  isMobileDropdownOpen = false;  // mobile accordion
 
   // ── Language (stable fields — recomputed only on navigation) ──
   isAr = false;
   toggleHref = '/ar';
   toggleLabel = 'العربية';
-  navItems: { label: string; link?: string; dropdown?: boolean }[] = [];
+  navItems: { label: string; link: string }[] = [];
   featuresLabel = 'Features';
   demoLink = '/book-demo';
   demoLabel = 'Request a demo';
-  loginLabel = 'Login';
   private sub?: Subscription;
 
-  private readonly navEn: { label: string; link?: string; dropdown?: boolean }[] = [
+  private readonly navEn = [
     { label: 'Workflows', link: '/workflows' },
     { label: 'Plans', link: '/pricing' },
-    { label: 'Oman guide', link: '/oman-guide' },
-    { label: 'Features', dropdown: true }
+    { label: 'Oman guide', link: '/oman-guide' }
   ];
-  private readonly navAr: { label: string; link?: string; dropdown?: boolean }[] = [
+  private readonly navAr = [
     { label: 'سير العمل', link: '/ar/workflows' },
     { label: 'الباقات', link: '/ar/plans' },
-    { label: 'دليل عُمان', link: '/ar/oman-guide' },
-    { label: 'المزايا', dropdown: true }
+    { label: 'دليل عُمان', link: '/ar/oman-guide' }
   ];
 
   constructor(private router: Router, private language: LanguageService) {}
@@ -53,7 +48,6 @@ export class HeaderComponent implements OnInit, OnDestroy {
     this.featuresLabel = this.isAr ? 'المزايا' : 'Features';
     this.demoLink = this.isAr ? '/ar/demo' : '/book-demo';
     this.demoLabel = this.isAr ? 'اطلب عرضاً' : 'Request a demo';
-    this.loginLabel = this.isAr ? 'تسجيل الدخول' : 'Login';
   }
 
   @HostListener('window:scroll', [])
@@ -81,20 +75,8 @@ export class HeaderComponent implements OnInit, OnDestroy {
     this.sub?.unsubscribe();
   }
 
-  toggleMenu(): void {
-    this.isMenuOpen = !this.isMenuOpen;
-    // Reset mobile accordion when closing menu
-    if (!this.isMenuOpen) this.isMobileDropdownOpen = false;
-  }
-
-  closeMenu(): void {
-    this.isMenuOpen = false;
-    this.isMobileDropdownOpen = false;
-  }
-
   openDropdown(): void  { this.isDropdownOpen = true; }
   closeDropdown(): void { this.isDropdownOpen = false; }
-  toggleDropdown(): void { this.isDropdownOpen = !this.isDropdownOpen; }
 
   features = [
     {

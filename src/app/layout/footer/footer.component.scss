@@ -3,21 +3,19 @@
    ============================================================ */
 
 .footer {
-  background: var(--ink);
-  color: rgba(255, 255, 255, 0.82);
+  background: var(--paper);
+  color: var(--body);
   border-top: 1px solid var(--rule);
-  padding: 64px 0 28px;
-  margin-top: 80px;
+  padding: 32px 0;
 
   .container {
-    width: 100%;
-    max-width: 1240px;
+    width: min(1250px, 90%);
     margin: 0 auto;
-    padding: 0 clamp(20px, 4vw, 44px);
+    padding: 0;
   }
 
-  a { color: rgba(255, 255, 255, 0.82); }
-  a:hover { color: #f5e7b6; }
+  a { color: var(--ink); }
+  a:hover { color: var(--green); text-decoration: underline; text-underline-offset: 5px; }
 
   h4 {
     font-family: var(--font-family);
@@ -25,7 +23,7 @@
     font-size: 0.8rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #f5e7b6;
+    color: var(--ink);
     margin-bottom: 16px;
   }
 }
@@ -35,7 +33,7 @@
   grid-template-columns: 1.6fr 1fr 1fr 1.1fr 1.2fr;
   gap: 34px;
   padding-bottom: 44px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid var(--rule);
 }
 
 /* ── Brand ─────────────────────────────────────────────────── */
@@ -57,26 +55,25 @@
   i {
     width: 7px;
     height: 54%;
-    background: #6fae96;
+    background: #228272;
     border-radius: 4px 4px 1px 1px;
     display: block;
-    &:nth-child(2) { height: 79%; background: #4e9a82; }
-    &:nth-child(3) { height: 100%; background: #f5e7b6; }
+    &:nth-child(2) { height: 79%; background: #12685c; }
+    &:nth-child(3) { height: 100%; background: #134e45; }
   }
 }
 
 .footer-brand .logo-text {
   font-family: var(--font-family);
-  font-size: 1.4rem;
-  font-weight: 400;
-  letter-spacing: -1px;
-  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 450;
+  letter-spacing: -1.3px;
+  color: var(--ink);
   b { font-weight: 700; }
 }
 
 .brand-description {
-  color: rgba(255, 255, 255, 0.72) !important;
-  font-size: 0.92rem;
+  font-size: 0.91rem;
   line-height: 1.6;
   max-width: 34ch;
   margin-bottom: 22px;
@@ -89,22 +86,22 @@
   align-items: center;
   gap: 9px;
   padding: 8px 14px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid var(--rule);
   border-radius: 8px;
   transition: border-color 0.2s ease, background 0.2s ease;
-  &:hover { background: rgba(255, 255, 255, 0.06); border-color: rgba(255,255,255,0.4); }
+  &:hover { background: #e6eee7; }
 
-  .material-symbols-outlined { font-size: 24px; color: #fff; }
+  .material-symbols-outlined { font-size: 24px; color: var(--green); }
 }
 
 .badge-text { display: flex; flex-direction: column; line-height: 1.15; }
-.badge-sub { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.65); }
-.badge-main { font-size: 0.92rem; font-weight: 650; color: #fff; }
+.badge-sub { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--body); }
+.badge-main { font-size: 0.92rem; font-weight: 650; color: var(--ink); }
 
 /* ── Link columns ──────────────────────────────────────────── */
 .footer-column ul { list-style: none; margin: 0; padding: 0; }
 .footer-column li { margin-bottom: 11px; }
-.footer-column a { font-size: 0.9rem; transition: color 0.2s ease; }
+.footer-column a { font-size: 0.91rem; transition: color 0.2s ease; }
 
 .contact-list .contact-item,
 .address-item,
@@ -113,7 +110,7 @@
   align-items: flex-start;
   gap: 9px;
   font-size: 0.9rem;
-  .material-symbols-outlined { font-size: 18px; color: #6fae96; flex-shrink: 0; }
+  .material-symbols-outlined { font-size: 18px; color: var(--green); flex-shrink: 0; }
 }
 
 .contact-list { margin-bottom: 20px; }
@@ -125,11 +122,11 @@
   height: 36px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid var(--rule);
   border-radius: 8px;
-  color: rgba(255, 255, 255, 0.82);
+  color: var(--ink);
   transition: all 0.2s ease;
-  &:hover { background: #f5e7b6; color: var(--ink); border-color: #f5e7b6; transform: translateY(-2px); }
+  &:hover { background: #e6eee7; }
 }
 
 /* ── Addresses ─────────────────────────────────────────────── */
@@ -138,20 +135,20 @@
 
 .address-country {
   font-weight: 650;
-  color: #fff;
+  color: var(--ink);
   margin-bottom: 6px;
-  .material-symbols-outlined { color: #f5e7b6; }
+  .material-symbols-outlined { color: var(--green); }
 }
 
 .address-item {
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--body);
   line-height: 1.5;
 }
 
 /* ── Free resources ────────────────────────────────────────── */
 .footer-free-resources {
   padding: 40px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid var(--rule);
 }
 
 .free-resources-header {
@@ -161,9 +158,9 @@
   flex-wrap: wrap;
   margin-bottom: 26px;
 
-  .free-resources-icon { font-size: 26px; color: #f5e7b6; }
-  h4 { margin: 0; color: #fff; font-size: 1.2rem; font-family: var(--font-display); font-weight: 400; letter-spacing: -0.02em; text-transform: none; }
-  p { margin: 0; color: rgba(255,255,255,0.65) !important; font-size: 0.9rem; }
+  .free-resources-icon { font-size: 26px; color: var(--green); }
+  h4 { margin: 0; color: var(--ink); font-size: var(--font-size-card-title); font-family: var(--font-display); font-weight: 400; letter-spacing: -0.053em; text-transform: none; }
+  p { margin: 0; font-size: 0.91rem; }
 }
 
 .free-resources-columns {
@@ -177,10 +174,10 @@
   align-items: center;
   gap: 9px;
   font-weight: 650;
-  color: #fff;
+  color: var(--ink);
   font-size: 1rem;
   margin-bottom: 14px;
-  .material-symbols-outlined { color: #6fae96; font-size: 22px; }
+  .material-symbols-outlined { color: var(--green); font-size: 22px; }
 }
 
 .free-resources-col ul { list-style: none; margin: 0 0 14px; padding: 0; columns: 2; gap: 20px; }
@@ -192,7 +189,7 @@
   align-items: center;
   gap: 7px;
   font-weight: 650;
-  color: #f5e7b6;
+  color: var(--green);
   font-size: 0.88rem;
   .material-symbols-outlined { font-size: 18px; }
 }
@@ -201,7 +198,7 @@
 .footer-bottom {
   padding-top: 24px;
   text-align: center;
-  p { color: rgba(255, 255, 255, 0.6) !important; font-size: 0.86rem; margin: 0; }
+  p { font-size: 0.86rem; margin: 0; }
 }
 
 /* ── Responsive ────────────────────────────────────────────── */
@@ -218,5 +215,4 @@
 
 @media (max-width: 480px) {
   .footer-content { grid-template-columns: 1fr; }
-  .footer { padding: 48px 0 24px; margin-top: 56px; }
 }

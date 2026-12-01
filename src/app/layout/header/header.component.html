@@ -9,36 +9,18 @@
       </a>
 
       <!-- ── Desktop nav (hidden on mobile) ──────────────── -->
-      <div class="nav-links desktop-nav">
-        <ng-container *ngFor="let item of navItems">
-          <!-- Features dropdown trigger -->
-          <button *ngIf="item.dropdown" class="features-trigger"
-                  [class.active]="isDropdownOpen"
-                  (mouseenter)="openDropdown()"
-                  (click)="toggleDropdown()">
-            {{ item.label }}
-            <svg class="chevron" [class.open]="isDropdownOpen"
-                 width="13" height="13" viewBox="0 0 24 24"
-                 fill="none" stroke="currentColor" stroke-width="2.5"
-                 stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
-          </button>
-
-          <!-- Regular nav link -->
-          <a *ngIf="!item.dropdown" [routerLink]="item.link"
-             routerLinkActive="active"
-             [routerLinkActiveOptions]="{ exact: item.link === '/' || item.link === '/ar' }">{{ item.label }}</a>
-        </ng-container>
+      <div class="nav-links">
+        <a *ngFor="let item of navItems" [routerLink]="item.link" routerLinkActive="active"
+           (mouseenter)="closeDropdown()">{{ item.label }}</a>
+        <a class="features-trigger" [routerLink]="isAr ? '/ar/features' : '/features'"
+           routerLinkActive="active" (mouseenter)="openDropdown()"
+           (click)="closeDropdown()">{{ featuresLabel }}</a>
       </div>
 
-      <!-- CTA + Hamburger -->
+      <!-- Language and demo -->
       <div class="nav-actions">
         <a [routerLink]="toggleHref" class="lang-link" [lang]="isAr ? 'en' : 'ar'" [attr.title]="toggleLabel">{{ toggleLabel }}</a>
         <a [routerLink]="demoLink" class="btn btn-book-demo">{{ demoLabel }}</a>
-        <button class="mobile-menu-toggle" (click)="toggleMenu()" aria-label="Toggle menu">
-          <span class="material-symbols-outlined">{{ isMenuOpen ? 'close' : 'menu' }}</span>
-        </button>
       </div>
 
     </nav>
@@ -48,7 +30,6 @@
 <!-- ── Desktop Mega Dropdown (outside header, no clipping) ──── -->
 <div class="mega-overlay"
      [class.open]="isDropdownOpen"
-     [style.top.px]="isScrolled ? 72 : 78"
      (mouseenter)="openDropdown()"
      (mouseleave)="closeDropdown()">
   <div class="mega-panel-inner">
@@ -91,52 +72,3 @@
     </div>
   </div>
 </div>
-
-<!-- ══════════════════════════════════════════════════════════
-     MOBILE MENU — separate full-screen drawer
-     Opens on hamburger click, has its own Features accordion
-     ══════════════════════════════════════════════════════════ -->
-<div class="mobile-menu" [class.open]="isMenuOpen">
-
-  <!-- Primary nav (data-driven, same order as desktop) -->
-  <ng-container *ngFor="let item of navItems">
-
-    <!-- Features accordion row -->
-    <div class="mob-accordion" *ngIf="item.dropdown">
-      <button class="mob-accordion-trigger"
-              [class.open]="isMobileDropdownOpen"
-              (click)="isMobileDropdownOpen = !isMobileDropdownOpen">
-        <span>{{ item.label }}</span>
-        <span class="mob-plus">{{ isMobileDropdownOpen ? '−' : '+' }}</span>
-      </button>
-
-      <div class="mob-accordion-body" [class.open]="isMobileDropdownOpen">
-        <a *ngFor="let f of features"
-           [routerLink]="f.route"
-           class="mob-feature-link"
-           (click)="closeMenu(); isMobileDropdownOpen = false">
-          <span class="mob-feature-icon material-symbols-outlined">{{ f.icon }}</span>
-          <span>{{ f.title }}</span>
-        </a>
-      </div>
-    </div>
-
-    <!-- Regular nav link -->
-    <a *ngIf="!item.dropdown" [routerLink]="item.link"
-       routerLinkActive="mob-active"
-       [routerLinkActiveOptions]="{ exact: item.link === '/' || item.link === '/ar' }"
-       class="mob-link" (click)="closeMenu()">{{ item.label }}</a>
-
-  </ng-container>
-
-  <a [routerLink]="toggleHref" class="mob-link" [lang]="isAr ? 'en' : 'ar'" (click)="closeMenu()">{{ toggleLabel }}</a>
-
-  <!-- Mobile CTAs -->
-  <div class="mob-cta-row">
-    <a [routerLink]="demoLink" class="mob-cta-book-demo" (click)="closeMenu()">{{ demoLabel }}</a>
-  </div>
-
-</div>
-
-<!-- Spacer -->
-<div class="header-spacer" [class.scrolled]="isScrolled"></div>
