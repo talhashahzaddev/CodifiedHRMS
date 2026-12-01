@@ -12,9 +12,9 @@ import { Feature } from '../../models/feature.model';
   styleUrls: ['./home.component.scss']
 })
 export class HomeComponent implements OnInit, OnDestroy {
-  private readonly defaultTitle = 'Human Resource Management System | Affordable HRMS Software';
-  private readonly defaultDescription = 'Human Resource Management System (HRMS) designed to manage employees, payroll, onboarding, and performance from one simple platform.';
-  private readonly defaultKeywords = 'Human Resource Management System, HRIS software, People management software, attendance management system';
+  private readonly defaultTitle = 'People operations for growing businesses in Oman | BriskPeople';
+  private readonly defaultDescription = 'BriskPeople brings employee records, attendance and payroll into one place for businesses growing in Oman — clear workflows for people, payroll and projects.';
+  private readonly defaultKeywords = 'People operations software, HR software Oman, attendance management, payroll software Oman';
 
   readonly seo = {
     title: 'People operations for growing businesses in Oman | BriskPeople',
